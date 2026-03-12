@@ -1,0 +1,61 @@
+<svg width="1600" height="900" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="40" x2="1520" y2="860" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07111F"/>
+      <stop offset="0.5" stop-color="#10284A"/>
+      <stop offset="1" stop-color="#1E4E6A"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#11223A"/>
+      <stop offset="1" stop-color="#17395B"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#7DD3FC"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+    <filter id="blurGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="36"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" rx="36" fill="url(#bg)"/>
+  <circle cx="1330" cy="170" r="150" fill="#7DD3FC" opacity="0.20" filter="url(#blurGlow)"/>
+  <circle cx="1220" cy="730" r="170" fill="#F59E0B" opacity="0.14" filter="url(#blurGlow)"/>
+  <circle cx="300" cy="170" r="130" fill="#34D399" opacity="0.12" filter="url(#blurGlow)"/>
+
+  <rect x="84" y="88" width="300" height="44" rx="22" fill="#0F1E31" stroke="#294B73"/>
+  <text x="108" y="117" fill="#7DD3FC" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Skill for SwiftUI and UIKit</text>
+
+  <text x="84" y="238" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="84" font-weight="700">iOS Game Feel</text>
+  <text x="84" y="324" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="84" font-weight="700">Design</text>
+  <text x="84" y="396" fill="#B6C8DD" font-family="Arial, Helvetica, sans-serif" font-size="30">Bring tactile, lively, game-like feedback to iOS apps</text>
+  <text x="84" y="438" fill="#B6C8DD" font-family="Arial, Helvetica, sans-serif" font-size="30">with platform-friendly motion and haptics.</text>
+
+  <rect x="84" y="492" width="620" height="280" rx="36" fill="url(#card)" stroke="#2B527C"/>
+  <text x="126" y="552" fill="#DDE9F7" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">Focus Areas</text>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#D6E5F4">
+    <text x="126" y="610">• Press response, snap, pulse, and celebration</text>
+    <text x="126" y="656">• Haptics that land on the impact peak</text>
+    <text x="126" y="702">• Light camera shake for dramatic moments</text>
+    <text x="126" y="748">• Audits that rank game-feel opportunities</text>
+  </g>
+
+  <rect x="930" y="220" width="560" height="430" rx="40" fill="#0B1626" stroke="#2C4A6D"/>
+  <rect x="974" y="270" width="472" height="64" rx="24" fill="#10253E"/>
+  <text x="1006" y="311" fill="#F8FAFC" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">Candidate Review</text>
+
+  <rect x="974" y="372" width="472" height="220" rx="28" fill="#0F2034" stroke="#284868"/>
+  <text x="1006" y="424" fill="#F8FAFC" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">1  Save button feels flat</text>
+  <text x="1006" y="466" fill="#9ED9FF" font-family="Arial, Helvetica, sans-serif" font-size="20">Press scale + soft impact + success pulse</text>
+  <text x="1006" y="514" fill="#F8FAFC" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">2  Goal completion lacks payoff</text>
+  <text x="1006" y="556" fill="#FDBA74" font-family="Arial, Helvetica, sans-serif" font-size="20">Count-up + badge pop + tiny camera shake</text>
+
+  <rect x="1006" y="618" width="210" height="14" rx="7" fill="#17314A"/>
+  <rect x="1006" y="618" width="158" height="14" rx="7" fill="url(#accent)"/>
+  <circle cx="1318" cy="628" r="42" fill="#152B44"/>
+  <path d="M1318 602L1327 620H1348L1331 632L1338 651L1318 640L1298 651L1305 632L1288 620H1309L1318 602Z" fill="#F59E0B"/>
+
+  <rect x="1110" y="718" width="290" height="76" rx="26" fill="#0E2033" stroke="#365E84"/>
+  <text x="1140" y="765" fill="#7DD3FC" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700">Motion + Haptics</text>
+</svg>

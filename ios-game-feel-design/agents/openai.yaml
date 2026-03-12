@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS Game Feel Design"
+  short_description: "Add game-feel motion and haptics to iOS apps"
+  default_prompt: "Use $ios-game-feel-design to audit this SwiftUI/UIKit app for game-feel opportunities and propose iOS-feasible improvements."

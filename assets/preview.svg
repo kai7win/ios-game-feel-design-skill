@@ -1,0 +1,52 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="panelBg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#13263F"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="720" rx="28" fill="#08101B"/>
+
+  <rect x="44" y="48" width="520" height="624" rx="28" fill="url(#panelBg)" stroke="#2A496A"/>
+  <text x="80" y="104" fill="#F8FAFC" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700">What the skill reviews</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#D5E6F7">
+    <text x="80" y="168">• taps, toggles, and gesture completions</text>
+    <text x="80" y="214">• saves, submits, syncs, and rewards</text>
+    <text x="80" y="260">• transitions, sheets, and hero moments</text>
+    <text x="80" y="306">• counters, streaks, badges, and progress</text>
+    <text x="80" y="352">• success, warning, and error states</text>
+  </g>
+
+  <rect x="80" y="404" width="448" height="228" rx="24" fill="#10253C" stroke="#31577D"/>
+  <text x="112" y="462" fill="#F8FAFC" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">Recommended feel stack</text>
+  <text x="112" y="508" fill="#9DDCFF" font-family="Arial, Helvetica, sans-serif" font-size="20">Press scale -> impact haptic</text>
+  <text x="112" y="542" fill="#9DDCFF" font-family="Arial, Helvetica, sans-serif" font-size="20">-> success pulse</text>
+  <text x="112" y="578" fill="#FDBA74" font-family="Arial, Helvetica, sans-serif" font-size="20">Use tiny camera shake only</text>
+  <text x="112" y="610" fill="#FDBA74" font-family="Arial, Helvetica, sans-serif" font-size="20">for dramatic moments.</text>
+
+  <rect x="608" y="48" width="548" height="296" rx="28" fill="url(#panelBg)" stroke="#2A496A"/>
+  <text x="644" y="104" fill="#F8FAFC" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700">SwiftUI / UIKit ready</text>
+
+  <rect x="644" y="142" width="220" height="138" rx="24" fill="#10253C"/>
+  <text x="678" y="192" fill="#7DD3FC" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">SwiftUI</text>
+  <text x="678" y="234" fill="#D5E6F7" font-family="Arial, Helvetica, sans-serif" font-size="18">withAnimation</text>
+  <text x="678" y="262" fill="#D5E6F7" font-family="Arial, Helvetica, sans-serif" font-size="18">sensoryFeedback</text>
+
+  <rect x="894" y="142" width="226" height="138" rx="24" fill="#10253C"/>
+  <text x="928" y="192" fill="#FDBA74" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">UIKit</text>
+  <text x="928" y="232" fill="#D5E6F7" font-family="Arial, Helvetica, sans-serif" font-size="16">UIViewPropertyAnimator</text>
+  <text x="928" y="260" fill="#D5E6F7" font-family="Arial, Helvetica, sans-serif" font-size="16">CAKeyframeAnimation</text>
+
+  <rect x="608" y="384" width="548" height="288" rx="28" fill="url(#panelBg)" stroke="#2A496A"/>
+  <text x="644" y="440" fill="#F8FAFC" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700">Review workflow</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#D5E6F7">
+    <text x="644" y="500">1. Inspect the current flows</text>
+    <text x="644" y="546">2. Rank the best opportunities</text>
+    <text x="644" y="592">3. Present numbered options</text>
+    <text x="644" y="638">4. Implement only chosen items</text>
+  </g>
+
+  <circle cx="1036" cy="534" r="54" fill="#38BDF8" opacity="0.14"/>
+  <circle cx="960" cy="598" r="60" fill="#F59E0B" opacity="0.14"/>
+</svg>
