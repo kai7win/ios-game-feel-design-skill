@@ -1,6 +1,6 @@
 ---
 name: ios-game-feel-design
-description: Add game-feel-inspired motion, impact, haptics, celebration, and responsive feedback to iOS apps built with SwiftUI or UIKit. Use when designing or reviewing an iPhone/iPad app that should feel more tactile, lively, satisfying, or game-like, or when auditing an existing project to find places where iOS-feasible animation, vibration, or visual feedback can improve taps, swipes, transitions, success states, errors, counters, onboarding, and other interactions.
+description: Add game-feel-inspired motion, impact, sound, haptics, celebration, and responsive feedback to iOS apps built with SwiftUI or UIKit. Use when designing or reviewing an iPhone/iPad app that should feel more tactile, lively, satisfying, or game-like, or when auditing an existing project to improve taps, gestures, repeated game actions, transitions, success states, errors, counters, onboarding, rewards, and other interactions.
 ---
 
 # iOS Game Feel Design
@@ -76,6 +76,14 @@ Prefer native or app-appropriate techniques:
 
 Avoid suggesting game-only techniques that are awkward in normal apps unless the product truly wants a playful style.
 
+### 4. Design the feedback event before the effect
+
+For repeated interactions or playable loops, define the semantic event and its outcome before attaching animation, sound, or haptics. Examples include `released`, `correct`, `perfect`, `rejected`, `milestone`, and `failed`.
+
+Keep durable product state separate from one-shot presentation events. When the same event can happen consecutively, pair the event payload with a monotonically increasing sequence, UUID, or other occurrence token so SwiftUI, SpriteKit, or SceneKit can react every time instead of only when an equatable value changes.
+
+Use [references/advanced-feedback-orchestration.md](references/advanced-feedback-orchestration.md) when implementing repeated game actions, multimodal timing, result sequences, tutorial demonstrations, or hybrid SwiftUI/rendering-engine screens.
+
 ## Design Principles
 
 ### 1. Impact
@@ -121,6 +129,18 @@ Combine fast primary feedback with slightly delayed secondary feedback:
 
 This layered response often feels more alive than one large animation.
 
+### 6. Escalation
+
+Build an intensity ladder instead of treating every positive or negative outcome alike:
+- neutral selection -> quiet visual change, optional selection tick
+- successful action -> snap or settle, light/medium impact, short sound
+- high-quality or perfect action -> stronger focal pulse, heavier impact, brighter sound
+- milestone or recovery -> success haptic, distinct flourish, brief anticipation
+- recoverable miss -> localized rejection, warning feedback
+- terminal failure -> stronger failure treatment after the causal impact lands
+
+Reserve the top of the ladder so it remains meaningful. A perfect action should not feel identical to a routine correct action, and a recoverable mistake should not sound or feel terminal.
+
 ## iOS Pattern Palette
 
 Reach for these patterns first:
@@ -136,6 +156,12 @@ Reach for these patterns first:
 - Selection lock-in: checkmark draw, fill expand, or symbol bounce
 - Pull-to-refresh reward: progress morphs into success feedback when done
 - Drag completion: hover lift while dragging, snap + haptic on drop
+- Event pulse: semantic event payload + occurrence token so identical consecutive outcomes replay reliably
+- Quality ladder: progressively stronger scale, glow, haptic, and sound for good -> perfect -> milestone
+- Impact landing: delay secondary sound/haptic until a projectile, card, or moving object reaches its visual collision point
+- Payoff gate: reveal the result, play the reward sequence, then enable buttons so taps cannot skip or collide with the payoff
+- Guided affordance: briefly self-demonstrate a drag or press, but cancel immediately on user interaction
+- Ambient layer: keep low-contrast, non-interactive motion separate from event-driven feedback and pause expensive loops when inactive
 
 Use [references/ios-implementation-patterns.md](references/ios-implementation-patterns.md) when you need implementation-oriented guidance.
 
@@ -155,6 +181,24 @@ Rules:
 - align haptic timing with the visual peak, not with setup delay
 - degrade gracefully on unsupported hardware
 - respect user/device settings and avoid making core comprehension depend on haptics
+
+For repeated game events, trigger from an occurrence token and conditionally choose the haptic from the semantic payload. Do not trigger only from a cumulative score when a reset, duplicate value, or non-scoring event could make the mapping ambiguous.
+
+For countdown or urgency pulses, start only inside a short threshold window, stop on pause/background/completion, and avoid continuous vibration.
+
+## Sound Guidance
+
+Treat short sound effects as part of the feedback system rather than sprinkling playback calls throughout views.
+
+Prefer:
+- semantic names such as selection, correct, wrong, impact, reward, and failure
+- a centralized playback service that prewarms frequent sounds
+- per-effect cooldowns so rapid repeated events do not create noise or clipping
+- audio-session behavior that fits the product, often mixing with other audio for short interface sounds
+- delayed playback for effects whose visual impact happens after travel or anticipation
+- intensity that matches event frequency and consequence
+
+Use quiet, short sounds for frequent inputs. Reserve arpeggios, multi-note cues, bassy impacts, and longer rewards for milestones or terminal outcomes. Sound, haptics, and animation should remain individually understandable when either of the other channels is unavailable.
 
 ## Camera Shake
 
@@ -239,6 +283,8 @@ When reviewing SwiftUI code:
 - check if state changes already exist and can drive animation cleanly
 - prefer state-driven animation over imperative chains
 - avoid stacking too many simultaneous modifiers that fight each other
+- use cancellable `.task(id:)` timelines for staged effects, and check cancellation after sleeps
+- disable hit testing until a blocking reward or result entrance is ready when premature taps would break the sequence
 
 ## UIKit Guidance
 
@@ -251,6 +297,16 @@ Prefer UIKit-native tools when working outside SwiftUI:
 - haptic generators for interaction punctuation
 
 Keep UIKit implementations coordinated with existing interaction handlers and view lifecycle.
+
+## SpriteKit and SceneKit Guidance
+
+Use SpriteKit or SceneKit when a playable surface materially benefits from dense particles, many independently animated nodes, 3D perspective, or renderer-owned collision choreography. Keep surrounding navigation, HUD, sheets, and result UI in SwiftUI when practical.
+
+Pass two kinds of data across the boundary:
+- a snapshot for durable scene state
+- a semantic event plus occurrence token for one-shot effects
+
+On synchronization, rebuild only when identity or layout changes. Otherwise apply a one-shot effect only when the event token advances. Remove or replace keyed actions before replaying shakes or impacts, clean up temporary particles/nodes, and pause gameplay plus renderer-owned loops when the scene becomes inactive.
 
 ## Project Review Output
 
@@ -278,6 +334,8 @@ Always preserve platform fit:
 - avoid fake physics that slows expert users down
 - do not vibrate for neutral events unless the product explicitly wants that personality
 - make sure success and error states still read with sound and haptics disabled
+- under Reduce Motion, compress staged reveals into an immediate readable end state instead of merely slowing the same choreography
+- cancel automated affordance demonstrations as soon as the user interacts
 
 If the app has a settings surface or a strong brand personality, consider proposing:
 - reduced motion mode

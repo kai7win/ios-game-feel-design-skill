@@ -35,6 +35,8 @@ Common building blocks:
 - `symbolEffect(.bounce)`
 - `phaseAnimator`
 
+Bound the total count-up duration. Emphasize the final value with one stronger haptic/sound instead of firing full-strength feedback for every intermediate number.
+
 ### Celebration moments
 
 Use sparingly for onboarding completion, achievement unlocks, successful saves, and meaningful wins.
@@ -90,6 +92,32 @@ Avoid:
 - repeated shake loops
 - strong shake on reading-heavy layouts
 - using shake on every ordinary button press
+
+### Repeated semantic events
+
+Use when identical outcomes can occur consecutively or several presentation layers need to react to the same game action.
+
+Typical stack:
+- semantic enum payload owned by the session/model
+- monotonically increasing sequence or UUID occurrence token
+- `.onChange(of: sequence)` for sound or orchestration
+- conditional `.sensoryFeedback(..., trigger: sequence)` for haptic mapping
+- renderer-side last-applied token for SpriteKit or SceneKit
+
+Do not use a Boolean that must be toggled off manually, and do not assume a score or enum value will change for every occurrence.
+
+### Staged result payoff
+
+Use for earned rewards, level-ups, streaks, or game completion.
+
+Typical stack:
+- delayed result entrance after the gameplay impact settles
+- staggered hero, quality, stats, and reward reveals
+- bounded numeric count-up
+- one final success haptic and semantic reward sound
+- action buttons enabled when the blocking payoff ends
+
+Use cancellable `.task(id:)` work so retry or dismissal cannot deliver stale feedback.
 
 ## UIKit Patterns
 
@@ -172,6 +200,19 @@ Rules:
 - a simple generator cannot match the intended rhythm
 
 Do not default to Core Haptics for ordinary button taps.
+
+## Sound Decision Guide
+
+Prefer a centralized semantic sound service for repeated or cross-feature feedback.
+
+Useful properties:
+- preloaded short players
+- per-effect cooldowns
+- intentional mix/duck/interruption behavior
+- immediate and delayed play paths
+- effect names based on meaning, not filenames
+
+Map frequent events to short, subtle sounds and reserve longer or multi-note cues for rewards and terminal outcomes. Align delayed sounds to the visual contact point.
 
 ## Review Heuristics
 
